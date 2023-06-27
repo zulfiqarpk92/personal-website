@@ -1,11 +1,11 @@
 {
   "basics": {
     "name": "Zulfiqar Ali",
-    "label": "Full Stack Developer",
+    "label": "Senior Full Stack Developer",
     "picture": "images/zulfiqar.webp",
     "x_pictureFallback": "images/zulfiqar.jpg",
     "x_title": "Hey There! Glad you're here",
-    "summary": "I have more than 6 years of technical experience in development, deployments, debugging and testing of Web based custom applications in LAMP/LEMP stack. Solid background of PHP, HTML, CSS/CSS3, Vanilla Javascript and modern Javascript frameworks. I am also expert in developing REST APIs for cross platform applications. I also have some experience in developing cross platform mobile applications.",
+    "summary": "I have more than 9 years of technical experience in development, deployments, debugging and testing of Web based custom applications in LAMP/LEMP stack. Solid background of PHP, HTML, CSS/CSS3, Vanilla Javascript and modern Javascript frameworks. I am also expert in developing REST APIs for cross platform applications. I also have some experience in developing cross platform mobile applications.",
     "location": {
       "country": "Pakistan",
       "countryCode": "PK",
