@@ -97,8 +97,18 @@
       "keywords": ["DevOps"]
     },
     {
-      "name": "NodeJS",
+      "name": "Codeigniter",
+      "level": "Advanced",
+      "keywords": ["DevOps"]
+    },
+    {
+      "name": "Laravel/Lumen",
       "level": "Intermediate",
+      "keywords": ["DevOps"]
+    },
+    {
+      "name": "NodeJS",
+      "level": "Basic",
       "keywords": ["DevOps"]
     },
     {
@@ -182,12 +192,12 @@
       "keywords": ["Software Developer"]
     },
     {
-      "name": "React",
-      "level": "Basic",
+      "name": "ReactJS",
+      "level": "Intermediate",
       "keywords": ["Software Developer"]
     },
     {
-      "name": "Vue/VueX/Quasar",
+      "name": "VueJS/VueX/Quasar",
       "level": "Intermediate",
       "keywords": ["Software Developer"]
     },
