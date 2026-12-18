@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ember: #f97316;
+  --color-glacier: #7dd3fc;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* shown when WebGL is unavailable */
+  background: linear-gradient(180deg, #141d3b 0%, #2f6fb3 35%, #33427a 70%, #03050f 100%) fixed;
+}
+html.has-3d { background: #141d3b; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body { @apply text-slate-100 antialiased; }
+
+.glass {
+  @apply rounded-3xl border border-white/10 bg-slate-950/55 shadow-2xl shadow-black/30 backdrop-blur-xl;
+}
+
+.eyebrow {
+  @apply font-display text-xs font-semibold tracking-[0.25em] text-glacier uppercase;
+}
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
