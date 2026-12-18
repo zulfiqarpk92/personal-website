@@ -3,14 +3,13 @@
 export const profile = {
   name: 'Zulfiqar Ali',
   role: 'Senior Project Manager & Full Stack Engineer',
-  // TODO(Zulfiqar): confirm the tagline and summary in your own words.
-  tagline: 'I lead web projects at Jin Technologies and still write a good share of the code.',
+  tagline: 'I run teams and projects at Jin Technologies, and I still write a fair bit of the code.',
   location: 'Islamabad, Pakistan',
   photo: '/images/zulfiqar.webp',
   photoFallback: '/images/zulfiqar.jpg',
   yearsStarted: 2013,
   summary:
-    "I joined Jin Technologies in 2013 as a developer and I'm still there, now as Senior Project Manager. Most of my work is enterprise web applications on LAMP/LEMP and MERN: Laravel and Node back-ends, REST APIs, payment and third-party integrations, and React or Vue on the front. These days I plan the work, run the team and talk to clients, but I stay close to the code.",
+    "I joined Jin Technologies in 2013 as a developer and I'm still there, now as Senior Project Manager. Most of my work is enterprise web applications on LAMP/LEMP and MERN: Laravel and Node back-ends, REST APIs, payment and third-party integrations, and React or Vue on the front. These days I spend most of my time planning work, running teams and talking to clients, but I stay close to the code.",
   interests: ['Reading books', 'Games', 'Food', 'The mountains', 'Living in the now'],
   socials: [
     { label: 'GitHub', handle: 'zulfiqarpk92', url: 'https://github.com/zulfiqarpk92' },
@@ -26,6 +25,7 @@ export type Camp = {
   company: string;
   url?: string;
   summary: string;
+  highlights?: string[];
 };
 
 // Ordered from the base of the mountain to the summit. Dates match LinkedIn.
@@ -64,13 +64,17 @@ export const climb: Camp[] = [
     summary: 'Took on planning and delivery for client projects and managed a group of junior engineers.',
   },
   {
-    // TODO(Zulfiqar): add the projects, team size and wins from this role.
     period: 'Oct 2021 – present',
     camp: 'Summit push',
     role: 'Senior Project Manager',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
-    summary: 'Leading enterprise web projects end to end, from scoping with clients to release, while staying hands-on with architecture and code.',
+    summary:
+      "I manage several teams and projects at once, and they rarely look alike: an enterprise auction platform, a Qur'an memorization app and a web platform for an apparel business, all running in parallel.",
+    highlights: [
+      'Built a SaaS platform for an auction business that sped up client onboarding and shortened the turnaround on leads.',
+      "Built a mobile app that helps students memorize the Qur'an (Hifdh).",
+    ],
   },
 ];
 
@@ -92,35 +96,23 @@ export const gear = [
   },
 ];
 
-export type Route = { name: string; summary: string; tags: string[]; url?: string; placeholder?: boolean };
+export type Route = { name: string; summary: string; tags: string[]; url?: string };
 
-// TODO(Zulfiqar): replace these with the projects you want to show off.
 export const routes: Route[] = [
   {
-    name: 'TS Logix',
-    summary: 'Logistics platform with a React front-end and an API back-end. Placeholder description.',
-    tags: ['React', 'Node.js', 'API'],
-    placeholder: true,
+    name: 'Auction SaaS platform',
+    summary:
+      'Enterprise SaaS for an auction business. It made onboarding new clients faster and cut the time it takes to turn leads around.',
+    tags: ['SaaS', 'Enterprise', 'Auctions'],
   },
   {
-    name: 'Time Tracker',
-    summary: 'Time tracking app for teams. Placeholder description.',
-    tags: ['Laravel', 'Vue'],
-    url: 'https://github.com/zulfiqarpk92/timetracker',
-    placeholder: true,
+    name: "Qur'an Hifdh app",
+    summary: "Mobile app that helps students memorize the Qur'an (Hifdh).",
+    tags: ['Mobile', 'Education'],
   },
   {
-    name: 'Dukandar',
-    summary: 'Point-of-sale and shop management. Placeholder description.',
-    tags: ['PHP', 'MySQL'],
-    url: 'https://github.com/zulfiqarpk92/dukandar',
-    placeholder: true,
-  },
-  {
-    name: 'News Aggregator',
-    summary: 'Pulls and organises news from many sources. Placeholder description.',
-    tags: ['Laravel', 'React'],
-    url: 'https://github.com/zulfiqarpk92/news-aggregator',
-    placeholder: true,
+    name: 'Apparel web platform',
+    summary: 'Web platform for an apparel business.',
+    tags: ['Web platform', 'Retail'],
   },
 ];

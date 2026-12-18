@@ -6,7 +6,6 @@ import Logo from '../components/Logo.astro';
 import MountainScene from '../three/MountainScene';
 import { profile, climb, gear, routes } from '../data/profile';
 
-const years = new Date().getFullYear() - profile.yearsStarted;
 const nav = [
   { href: '#basecamp', label: 'About' },
   { href: '#climb', label: 'Climb' },
@@ -38,7 +37,7 @@ const nav = [
     <section class="relative flex min-h-svh items-center px-6">
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-950/10 to-transparent"></div>
       <div class="relative mx-auto w-full max-w-6xl">
-        <p class="eyebrow">{profile.location} · {years}+ years on the trail</p>
+        <p class="eyebrow">{profile.location} · Building for the web since {profile.yearsStarted}</p>
         <h1 class="font-display mt-5 text-5xl leading-[0.95] font-bold tracking-tight sm:text-7xl lg:text-8xl">
           {profile.name}
         </h1>
@@ -81,7 +80,7 @@ const nav = [
       <div class="mx-auto max-w-5xl">
         <div class="reveal mb-12 max-w-xl">
           <p class="eyebrow">The climb · Experience</p>
-          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">Every camp, a step higher.</h2>
+          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">Where I've worked.</h2>
         </div>
         <ol class="relative space-y-[28vh] border-l border-white/20 pl-8 sm:pl-12">
           {climb.map((c) => (
@@ -97,6 +96,11 @@ const nav = [
                   {c.url ? <a href={c.url} target="_blank" rel="noopener" class="underline decoration-white/30 underline-offset-4 hover:decoration-white">{c.company}</a> : c.company}
                 </p>
                 <p class="mt-4 leading-relaxed text-white/80">{c.summary}</p>
+                {c.highlights && (
+                  <ul class="mt-4 space-y-2 text-white/80">
+                    {c.highlights.map((h) => <li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-ember"></span><span>{h}</span></li>)}
+                  </ul>
+                )}
               </article>
             </li>
           ))}
@@ -109,7 +113,7 @@ const nav = [
       <div class="mx-auto w-full max-w-6xl">
         <div class="reveal mb-10 max-w-xl">
           <p class="eyebrow">Gear · Skills</p>
-          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">What's in the pack.</h2>
+          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">Tools I use.</h2>
         </div>
         <div class="grid gap-6 md:grid-cols-3">
           {gear.map((g) => (
@@ -134,9 +138,9 @@ const nav = [
       <div class="mx-auto w-full max-w-6xl">
         <div class="reveal mb-10 max-w-xl">
           <p class="eyebrow">Routes · Projects</p>
-          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">Trails I've blazed.</h2>
+          <h2 class="font-display mt-3 text-4xl font-bold sm:text-5xl">Recent work.</h2>
         </div>
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {routes.map((r) => {
             const Tag = r.url ? 'a' : 'div';
             return (
@@ -160,8 +164,8 @@ const nav = [
     <section id="summit" class="flex min-h-svh items-center px-6 py-24">
       <div class="reveal mx-auto max-w-3xl text-center">
         <p class="eyebrow">Summit · Contact</p>
-        <h2 class="font-display mt-4 text-5xl font-bold tracking-tight sm:text-7xl">Let's build the next climb together.</h2>
-        <p class="mx-auto mt-6 max-w-xl text-lg text-white/75">Have a product to build, a team to lead or an API to untangle? I'd love to hear about it.</p>
+        <h2 class="font-display mt-4 text-5xl font-bold tracking-tight sm:text-7xl">Let's talk.</h2>
+        <p class="mx-auto mt-6 max-w-xl text-lg text-white/75">If you have a project in mind, or just want to compare notes, send me a message on LinkedIn.</p>
         <div class="mt-10 flex flex-wrap justify-center gap-3">
           {profile.socials.map((s) => (
             <a href={s.url} target="_blank" rel="noopener" class="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-semibold backdrop-blur transition hover:bg-white hover:text-slate-950">
