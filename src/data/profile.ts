@@ -2,14 +2,15 @@
 
 export const profile = {
   name: 'Zulfiqar Ali',
-  role: 'Senior Full Stack Developer',
-  tagline: 'I build reliable web platforms, APIs and the teams that ship them.',
+  role: 'Senior Project Manager & Full Stack Engineer',
+  // TODO(Zulfiqar): confirm the tagline and summary in your own words.
+  tagline: 'I lead web projects at Jin Technologies and still write a good share of the code.',
   location: 'Islamabad, Pakistan',
   photo: '/images/zulfiqar.webp',
   photoFallback: '/images/zulfiqar.jpg',
   yearsStarted: 2013,
   summary:
-    'I have been building web applications since 2013, from LAMP/LEMP back-ends and REST APIs to modern JavaScript front-ends and cross-platform mobile apps. Today I lead engineers at Jin Technologies, turning complex business problems into products that are fast, maintainable and a pleasure to use.',
+    "I joined Jin Technologies in 2013 as a developer and I'm still there, now as Senior Project Manager. Most of my work is enterprise web applications on LAMP/LEMP and MERN: Laravel and Node back-ends, REST APIs, payment and third-party integrations, and React or Vue on the front. These days I plan the work, run the team and talk to clients, but I stay close to the code.",
   interests: ['Reading books', 'Games', 'Food', 'The mountains', 'Living in the now'],
   socials: [
     { label: 'GitHub', handle: 'zulfiqarpk92', url: 'https://github.com/zulfiqarpk92' },
@@ -19,64 +20,57 @@ export const profile = {
 };
 
 export type Camp = {
-  year: string;
+  period: string;
   camp: string;
-  altitude: string;
   role: string;
   company: string;
   url?: string;
   summary: string;
 };
 
-// Ordered from the base of the mountain to the summit.
+// Ordered from the base of the mountain to the summit. Dates match LinkedIn.
 export const climb: Camp[] = [
   {
-    year: '2013',
-    camp: 'Base Camp',
-    altitude: '1,200 m',
+    period: 'Sep 2013 – Oct 2013',
+    camp: 'Base camp',
     role: 'Lab Engineer',
-    company: 'COMSATS University, Abbottabad',
+    company: 'COMSATS Institute of Information Technology, Abbottabad',
     url: 'https://cuiatd.edu.pk/',
-    summary:
-      'My first real work experience: running lab sessions and helping my project supervisor deliver course practicals.',
+    summary: 'Ran lab sessions and helped my project supervisor with course practicals in C# and C++.',
   },
   {
-    year: '2013',
+    period: 'Nov 2013 – Sep 2014',
     camp: 'Camp I',
-    altitude: '2,400 m',
-    role: 'Software Engineer',
+    role: 'Software Developer',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
-    summary: 'Started my professional career building custom web applications on the LAMP stack.',
+    summary: 'My first full-time job. Built custom PHP web applications and web services on the LAMP stack.',
   },
   {
-    year: '2014',
+    period: 'Oct 2014 – Dec 2018',
     camp: 'Camp II',
-    altitude: '3,600 m',
     role: 'Senior Software Engineer',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
     summary:
-      'Promoted within 11 months. Owned REST APIs, payment gateway and third-party integrations end to end.',
+      'Promoted after 11 months. Owned REST APIs, payment gateway work and third-party integrations, and started reviewing code for newer developers.',
   },
   {
-    year: '2019',
+    period: 'Jan 2019 – Sep 2021',
     camp: 'Camp III',
-    altitude: '4,800 m',
     role: 'Project Manager',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
-    summary: 'Leading and mentoring a team of engineers while staying hands-on with architecture and code.',
+    summary: 'Took on planning and delivery for client projects and managed a group of junior engineers.',
   },
   {
-    // TODO(Zulfiqar): replace with your current role and highlights.
-    year: 'Today',
+    // TODO(Zulfiqar): add the projects, team size and wins from this role.
+    period: 'Oct 2021 – present',
     camp: 'Summit push',
-    altitude: '6,000 m',
-    role: 'Senior Full Stack Developer & Team Lead',
+    role: 'Senior Project Manager',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
-    summary: 'Placeholder: add what you are working on now and your proudest recent wins.',
+    summary: 'Leading enterprise web projects end to end, from scoping with clients to release, while staying hands-on with architecture and code.',
   },
 ];
 
