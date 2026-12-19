@@ -1,45 +1,29 @@
-# Zulfiqar Ali Personal website
+# zulfiqarali.dev
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jcoelho93_personal-website&metric=alert_status)](https://sonarcloud.io/dashboard?id=jcoelho93_personal-website)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/d32b64a2-9f48-4a26-b0d3-21cdf5548ec6/deploy-status)](https://app.netlify.com/sites/jcoelho93/deploys)
+Personal website of Zulfiqar Ali, redesigned as **Basecamp**: a low-poly 3D mountain climb where scrolling moves the camera from the valley at dawn to the summit at night, with each career step as a camp along the route.
 
-This is my personal website built using ReactJS and Bulma as the CSS framework. [Live here](https://zulfiqarali.dev)
+## Stack
 
-The personal information on the website is populated from a json file that follows the [JSON Resume](https://jsonresume.org) open source standard.
+- [Astro](https://astro.build) (static output, great SEO and fast first paint)
+- [React Three Fiber](https://r3f.docs.pmnd.rs) + [Three.js](https://threejs.org) for the 3D scene (loaded as a client-only island)
+- [Tailwind CSS](https://tailwindcss.com) v4
+- Deployed on Netlify (`netlify.toml`)
 
-## Customizing it
+## Editing content
 
-Feel free to fork this project and update it with your own information and style. Just update the ´src/resume.json´ with your personal information.
+All text lives in `src/data/profile.ts`: bio, experience ("climb"), skills ("gear"), projects ("routes") and social links. Items marked `TODO` or "Placeholder" still need real content.
 
-If you improve the app in any way a PR would be very apreciated ;)
+## Develop
 
-## Build
-
-1. Clone the repo:
-```console
-> git clone https://github.com/jcoelho93/personal-website.git
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-check + build to dist/
+npm run preview
 ```
 
-2. Update the *resume.json* with your personal information (check [JSON Resume](https://jsonresume.org/))
+## Notes
 
-3. Install dependencies and run build command:
-```console
-> npm install
-> npm run build
-```
-
-You can also test the app with a development server, just run:
-
-```console
-> npm start
-```
-
-## Contributing
-
-Feel free to fork this project and customize with your personal info. If you implement any nice features or improvements I'd really appreciate if you could open a PR to this project ;)
-
-## Credits
-José Coelho [Github](https://github.com/jcoelho93/personal-website)
-## License
-
-MIT
+- The scene uses lighter geometry and a lower pixel ratio on phones.
+- `prefers-reduced-motion` disables camera easing and mouse parallax.
+- Without WebGL, the page falls back to a static gradient sky.
