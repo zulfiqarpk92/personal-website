@@ -2,38 +2,15 @@
 
 export const profile = {
   name: 'Zulfiqar Ali',
-  role: 'Senior Project Manager at Jin Technologies',
-  tagline:
-    "I've been building for the web since 2013, first as a PHP developer and now running the teams that ship enterprise web and mobile products.",
+  role: 'Senior Project Manager & Software Engineer',
+  tagline: 'I lead engineering teams at Jin Technologies, building web and mobile products for auctions, education, and retail.',
   location: 'Islamabad, Pakistan',
   photo: '/images/zulfiqar.webp',
   photoFallback: '/images/zulfiqar.jpg',
-  yearsStarted: 2013,
   about: [
-    "I'm a software engineer who moved into project management without leaving the code behind. I joined Jin Technologies in November 2013, straight after a short stint as a lab engineer at COMSATS Abbottabad, and I've grown with the company since: developer, senior engineer, project manager and, since October 2021, Senior Project Manager.",
-    'My roots are on the back end. I spent years writing PHP (CodeIgniter first, then Laravel), designing REST APIs for web and mobile clients, and wiring up payment gateways and third-party services. Along the way I picked up Vue, React and Node, which is how I ended up working across the whole stack.',
-    "Today I look after several teams and projects at the same time, and they rarely look alike. In one week I might be scoping a feature with an auction company, checking a release of a Qur'an memorization app, and working through a problem with the developers on an apparel platform. Having built this kind of software myself helps me plan realistically and catch problems early.",
-  ],
-  interests: ['Reading', 'Games', 'Good food', 'Trips up north to the mountains'],
-  stats: [
-    { value: `${new Date().getFullYear() - 2013}+`, label: 'years building for the web' },
-    { value: '3', label: 'promotions at Jin Technologies' },
-    { value: 'Since 2019', label: 'leading engineering teams' },
-    { value: '3', label: 'industries in my current portfolio' },
-  ],
-  services: [
-    {
-      title: 'Project delivery',
-      body: 'Scoping, planning and running projects from the first client call to release, often across several teams at once.',
-    },
-    {
-      title: 'Full stack engineering',
-      body: 'Laravel and Node back-ends, REST APIs, payment and third-party integrations, and React or Vue front-ends.',
-    },
-    {
-      title: 'Leading developers',
-      body: "Mentoring, code review and keeping a team unblocked. I've managed engineers since 2019.",
-    },
+    "I joined Jin Technologies in 2013 as a PHP developer. These days, I lead several engineering teams and still spend time in the code.",
+    "In a typical week, I might plan a feature with an auction company, review a release of a Qur’an memorization app, and help a developer work through a payment issue.",
+    "Away from the screen, I enjoy books, games, good food, and trips north to the mountains.",
   ],
   socials: [
     { label: 'GitHub', handle: 'zulfiqarpk92', url: 'https://github.com/zulfiqarpk92' },
@@ -42,21 +19,17 @@ export const profile = {
   ],
 };
 
-export type Camp = {
+type Position = {
   period: string;
-  camp: string;
   role: string;
   company: string;
   url?: string;
   summary: string;
-  highlights?: string[];
 };
 
-// Ordered from the base of the mountain to the summit. Dates match LinkedIn.
-export const climb: Camp[] = [
+export const experience: Position[] = [
   {
     period: 'Sep 2013 – Oct 2013',
-    camp: 'Base camp',
     role: 'Lab Engineer',
     company: 'COMSATS Institute of Information Technology, Abbottabad',
     url: 'https://cuiatd.edu.pk/',
@@ -65,7 +38,6 @@ export const climb: Camp[] = [
   },
   {
     period: 'Nov 2013 – Sep 2014',
-    camp: 'Camp I',
     role: 'Software Developer',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
@@ -74,7 +46,6 @@ export const climb: Camp[] = [
   },
   {
     period: 'Oct 2014 – Dec 2018',
-    camp: 'Camp II',
     role: 'Senior Software Engineer',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
@@ -83,7 +54,6 @@ export const climb: Camp[] = [
   },
   {
     period: 'Jan 2019 – Sep 2021',
-    camp: 'Camp III',
     role: 'Project Manager',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
@@ -92,20 +62,15 @@ export const climb: Camp[] = [
   },
   {
     period: 'Oct 2021 – present',
-    camp: 'Summit push',
     role: 'Senior Project Manager',
     company: 'Jin Technologies',
     url: 'https://jintech.com',
     summary:
-      "I manage several teams and projects at once, and they rarely look alike: an enterprise auction platform, a Qur'an memorization app and a web platform for an apparel business, all running in parallel.",
-    highlights: [
-      'Built a SaaS platform for an auction business that sped up client onboarding and shortened the turnaround on leads.',
-      "Built a mobile app that helps students memorize the Qur'an (Hifdh).",
-    ],
+      "I manage multiple teams across enterprise software, mobile education, and retail. I work with clients on scope, plan releases, and help engineers resolve technical issues.",
   },
 ];
 
-export const gear = [
+export const skills = [
   {
     group: 'Back-end',
     core: ['PHP', 'Laravel / Lumen', 'CodeIgniter', 'REST APIs', 'MySQL', 'Payment gateways', 'Integrations'],
@@ -117,45 +82,29 @@ export const gear = [
     also: ['Angular', 'Ionic', 'Bootstrap', 'Material UI'],
   },
   {
-    group: 'Craft',
+    group: 'Delivery & leadership',
     core: ['Git', 'Debugging & troubleshooting', 'Deployments', 'Team leadership'],
     also: ['Code review', 'Mentoring', 'Estimation & planning'],
   },
 ];
 
-export type Route = {
-  name: string;
-  summary: string;
-  role: string;
-  points: string[];
-  tags: string[];
-  url?: string;
-};
-
-export const routes: Route[] = [
+export const projects = [
   {
     name: 'Auction SaaS platform',
-    summary:
-      'A SaaS platform for an enterprise auction business, covering how new clients are brought on board and how incoming leads are handled.',
-    role: 'Senior Project Manager',
-    points: [
-      'Made client onboarding faster and less manual.',
-      'Shortened the turnaround time on new leads.',
-    ],
-    tags: ['SaaS', 'Enterprise', 'Auctions'],
+    category: 'Enterprise software',
+    summary: 'We made onboarding less manual for an auction business so the team could get clients set up faster and respond to leads sooner.',
+    illustration: 'auction',
   },
   {
-    name: "Qur'an Hifdh app",
-    summary: "A mobile app for students memorizing the Qur'an (Hifdh), built to support their daily memorization and revision.",
-    role: 'Senior Project Manager',
-    points: ['Took it from idea to a working mobile app.'],
-    tags: ['Mobile', 'Education'],
+    name: 'Qur’an Hifdh app',
+    category: 'Mobile education',
+    summary: 'I took this app from an idea to a working mobile product. It helps students memorize the Qur’an and review what they’ve learned each day.',
+    illustration: 'book',
   },
   {
     name: 'Apparel web platform',
-    summary: 'A web platform for an apparel business, one of the projects my teams run alongside the auction and education work.',
-    role: 'Senior Project Manager',
-    points: ['Ongoing development and delivery.'],
-    tags: ['Web platform', 'Retail'],
+    category: 'Retail',
+    summary: 'I manage ongoing development for an apparel business, working with the team to plan, build, and release updates to its web platform.',
+    illustration: 'apparel',
   },
-];
+] as const;

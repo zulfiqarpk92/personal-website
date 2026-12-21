@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const links = ['Home', 'About', 'Work', 'Experience', 'Skills'];
+---
+<a class="skip" href="#main">Skip to content</a>
+<header id="header">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#home" aria-label="Zulfiqar Ali, home"><Logo /></a>
+    <button class="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false" hidden>
+      <Icon name="menu" size={25}/><Icon name="close" size={25}/>
+    </button>
+    <ul id="links">
+      {links.map(label => <li><a href={'#'+label.toLowerCase()}>{label}</a></li>)}
+    </ul>
+    <a class="talk" href="#contact">Let's talk <Icon name="upRight" size={16}/></a>
+  </nav>
+</header>
+<script>
+  const header = document.querySelector('header')!;
+  const menu = header.querySelector('button')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('#links a, .talk')];
+  const sections = links.map(link => document.querySelector<HTMLElement>(link.hash)!);
+  menu.hidden = false;
+
+  function setOpen(open: boolean) {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', e => {
+    if (!header.contains(e.target as Node)) setOpen(false);
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false));
+
+  let current = 0;
+  links[current].setAttribute('aria-current','location');
+  function markSection() {
+    header.classList.toggle('scrolled', scrollY > 36);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let index = sections.length - 1;
+    while (index > 0 && !atEnd && sections[index].getBoundingClientRect().top > innerHeight * 0.36) index--;
+    if (current !== index) {
+      links[current].removeAttribute('aria-current');
+      links[index].setAttribute('aria-current','location');
+      current = index;
+    }
+  }
+  addEventListener('scroll', markSection, {passive:true});
+  addEventListener('resize', markSection);
+  markSection();
+</script>

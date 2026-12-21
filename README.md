@@ -1,29 +1,21 @@
 # zulfiqarali.dev
 
-Personal website of Zulfiqar Ali, redesigned as **Basecamp**: a low-poly 3D mountain climb where scrolling moves the camera from the valley at dawn to the summit at night, with each career step as a camp along the route.
+Zulfiqar Ali’s personal site. Astro renders the page as static HTML with locally hosted fonts, a responsive mountain scene, and optional ambient audio. All sections and links work without JavaScript. JavaScript enhances the mobile menu, active section, landscape viewer and sound toggle.
 
-## Stack
+## Local development
 
-- [Astro](https://astro.build) (static output, great SEO and fast first paint)
-- [React Three Fiber](https://r3f.docs.pmnd.rs) + [Three.js](https://threejs.org) for the 3D scene (loaded as a client-only island)
-- [Tailwind CSS](https://tailwindcss.com) v4
-- Deployed on Netlify (`netlify.toml`)
+Use Node 22.23.4 or later. The redesign was tested on Node 26.14.0.
 
-## Editing content
+- `npm ci` installs the locked dependencies.
+- `npm run dev` runs the development server.
+- `npm run build` runs Astro’s type checker and generates the site in `dist/`.
+- `npm run preview` serves the latest build locally.
 
-All text lives in `src/data/profile.ts`: bio, experience ("climb"), skills ("gear"), projects ("routes") and social links. Items marked `TODO` or "Placeholder" still need real content.
+Netlify uses the build and publish settings in `netlify.toml`.
 
-## Develop
+## Editing the site
 
-```sh
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # type-check + build to dist/
-npm run preview
-```
-
-## Notes
-
-- The scene uses lighter geometry and a lower pixel ratio on phones.
-- `prefers-reduced-motion` disables camera easing and mouse parallax.
-- Without WebGL, the page falls back to a static gradient sky.
+- Update the bio, social profiles, career history, projects and skills in `src/data/profile.ts`. Keep jobs in chronological order. The page shows the most recent role first.
+- Edit the layout in `src/pages/index.astro` and the components in `src/components/`. The styles live in `src/styles/`.
+- The generated landscape in `public/images/karakoram.webp` is inspired by northern Pakistan. The portrait is the existing profile photo.
+- `src/sound.ts` creates a soft wind sound and tones through Web Audio only after a visitor turns sound on.
