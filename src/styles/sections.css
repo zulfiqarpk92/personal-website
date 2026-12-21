@@ -1,0 +1,80 @@
+.block { padding-block: clamp(4rem, 7.4vw, 7.5rem); color: var(--copy); line-height: 1.75 }
+.block + .block, details, footer { border-top: 1px solid var(--rule) }
+.label, .category { color: var(--accent) }
+.label { display: flex; gap: .9rem; align-items: center }
+.label::before { content: ''; height: 1px; width: 2rem; background: currentColor }
+h2 {
+  color: var(--paper);
+  margin: .8rem 0 2.6rem;
+  font-weight: 610;
+  font-size: clamp(2.4rem, 4.3vw, 4rem);
+  letter-spacing: -.06em;
+  line-height: 1.15;
+}
+h3, .job { font: 550 clamp(1.25rem, 1.78vw, 1.6rem)/1.35 var(--display); letter-spacing: -.035em; color: var(--paper) }
+.about { display: grid; grid-template-columns: minmax(0, .68fr) 1.1fr; align-items: center; gap: 9% }
+.about img { width: 100%; height: auto; border-radius: 1rem }
+.about p + p { margin-top: 1rem }
+.about h2, #contact h2 { margin-bottom: 1.5rem }
+.about div { max-width: 39rem; font-size: clamp(1rem, 1.25vw, 1.15rem) }
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 2rem) }
+article { background: #0f1e2e; border-radius: 1rem; overflow: hidden; border: 1px solid #ffffff12 }
+article > svg { width: 100%; height: auto }
+.auction { background: #302427; color: #ffad7b }
+.book { background: #0d2e36; color: #82e4d6 }
+.apparel { background: #192a48; color: #9ec8ff }
+article div { padding: clamp(1.25rem, 2vw, 2rem) }
+.category { font-size: .67rem; letter-spacing: .13em; margin-bottom: .7rem }
+article h3 { margin-bottom: .65rem }
+article p { font-size: .96rem }
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 30% 1fr 2.5rem;
+  padding-block: 2rem;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none }
+.period { font-size: .94rem; font-variant-numeric: tabular-nums }
+.job small { display: block; font: 400 .98rem/1.5 'Inter Variable', sans-serif; letter-spacing: 0; margin-top: .2rem; color: var(--copy) }
+summary svg { justify-self: end; transition: transform .2s }
+details[open] summary svg { transform: rotate(45deg); color: var(--accent) }
+summary:hover .job, .description a { color: var(--accent) }
+.description { margin: -.75rem 2.5rem 2rem 30%; max-width: 43rem }
+.description a, .networks a, footer a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px }
+.description a { margin-top: .35rem; font-size: .9rem }
+.description a:hover { text-decoration: underline }
+.tags { margin-top: 1.4rem; display: flex; gap: .55rem; flex-wrap: wrap }
+.tags li { font-size: .88rem; border: 1px solid var(--rule); border-radius: .5rem; padding: .3rem .75rem }
+#contact { background: linear-gradient(90deg, #071320fc, #071320cc 40%, #07132025), url('/images/karakoram.webp') center 55% / cover }
+#contact h2 { font-size: clamp(4rem, 8vw, 8rem) }
+#contact p:not(.label) { max-width: 27rem; color: #e0e5ee; font-size: 1.15rem }
+.networks, footer { display: flex; align-items: center; flex-wrap: wrap }
+.networks { gap: 1.75rem; color: white; margin-top: 2rem; font-weight: 550 }
+.networks svg:first-child { width: 1.2rem; height: 1.2rem }
+.networks a:hover, footer a:hover { color: var(--accent) }
+footer { justify-content: space-between; color: var(--copy); font-size: .85rem; padding-block: 1.5rem }
+@media (max-width: 900px) {
+  .columns { grid-template-columns: 1fr; gap: 2rem }
+  article { display: grid; grid-template-columns: 35% 1fr }
+  article > svg { height: 100% }
+  .about { gap: 5% }
+  summary { grid-template-columns: 36% 1fr 2rem }
+  .description { margin-left: 36% }
+}
+@media (max-width: 680px) {
+  .about { grid-template-columns: 1fr; gap: 2rem }
+  .about img { width: 45%; max-width: 12rem }
+  .block h2 { margin-bottom: 1.6rem }
+  article { display: block }
+  article > svg { height: auto }
+  summary { grid-template-columns: 1fr 2rem; gap: .5rem; padding-block: 1.5rem }
+  .period { grid-column: 1 / -1; font-size: .8rem }
+  .job small { font-size: .88rem }
+  .description { margin: 0 0 1.5rem }
+  .networks { gap: 1rem; font-size: .86rem }
+  .networks a { gap: .4rem }
+  #contact { background-image: linear-gradient(90deg,#071320ee,#0713208a), url('/images/karakoram.webp'); background-position: 70% 50% }
+  footer { font-size: .75rem }
+}

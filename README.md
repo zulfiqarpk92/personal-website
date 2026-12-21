@@ -1,45 +1,21 @@
-# Zulfiqar Ali Personal website
+# zulfiqarali.dev
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jcoelho93_personal-website&metric=alert_status)](https://sonarcloud.io/dashboard?id=jcoelho93_personal-website)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/d32b64a2-9f48-4a26-b0d3-21cdf5548ec6/deploy-status)](https://app.netlify.com/sites/jcoelho93/deploys)
+Zulfiqar Ali’s personal site. Astro renders the page as static HTML with locally hosted fonts, a responsive mountain scene, and optional ambient audio. All sections and links work without JavaScript. JavaScript enhances the mobile menu, active section, landscape viewer and sound toggle.
 
-This is my personal website built using ReactJS and Bulma as the CSS framework. [Live here](https://zulfiqarali.dev)
+## Local development
 
-The personal information on the website is populated from a json file that follows the [JSON Resume](https://jsonresume.org) open source standard.
+Use Node 22.23.4 or later. The redesign was tested on Node 26.14.0.
 
-## Customizing it
+- `npm ci` installs the locked dependencies.
+- `npm run dev` runs the development server.
+- `npm run build` runs Astro’s type checker and generates the site in `dist/`.
+- `npm run preview` serves the latest build locally.
 
-Feel free to fork this project and update it with your own information and style. Just update the ´src/resume.json´ with your personal information.
+Netlify uses the build and publish settings in `netlify.toml`.
 
-If you improve the app in any way a PR would be very apreciated ;)
+## Editing the site
 
-## Build
-
-1. Clone the repo:
-```console
-> git clone https://github.com/jcoelho93/personal-website.git
-```
-
-2. Update the *resume.json* with your personal information (check [JSON Resume](https://jsonresume.org/))
-
-3. Install dependencies and run build command:
-```console
-> npm install
-> npm run build
-```
-
-You can also test the app with a development server, just run:
-
-```console
-> npm start
-```
-
-## Contributing
-
-Feel free to fork this project and customize with your personal info. If you implement any nice features or improvements I'd really appreciate if you could open a PR to this project ;)
-
-## Credits
-José Coelho [Github](https://github.com/jcoelho93/personal-website)
-## License
-
-MIT
+- Update the bio, social profiles, career history, projects and skills in `src/data/profile.ts`. Keep jobs in chronological order. The page shows the most recent role first.
+- Edit the layout in `src/pages/index.astro` and the components in `src/components/`. The styles live in `src/styles/`.
+- The generated landscape in `public/images/karakoram.webp` is inspired by northern Pakistan. The portrait is the existing profile photo.
+- `src/sound.ts` creates a soft wind sound and tones through Web Audio only after a visitor turns sound on.

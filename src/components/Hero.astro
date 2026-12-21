@@ -1,0 +1,43 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+---
+<section id="home" aria-labelledby="name">
+  <img class="scenery" src="/images/karakoram.webp" width="1672" height="941" alt="" fetchpriority="high"/>
+  <div class="wrap intro">
+    <p class="location"><Icon name="pin" size={17}/>{profile.location}</p>
+    <h1 id="name">{profile.name}<span>.</span></h1>
+    <p class="role">{profile.role}</p>
+    <p class="summary">{profile.tagline}</p>
+    <div class="actions">
+      <a class="primary" href="#work">View my work <Icon name="down" size={18}/></a>
+      <ul class="socials">
+        {profile.socials.map(s => <li><a href={s.url} aria-label={s.label} target="_blank" rel="noopener"><SocialIcon name={s.label} /></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap tools">
+    <a class="scroll" href="#about" aria-label="Scroll to explore"><Icon name="mouse" size={24}/>Scroll to explore</a>
+    <button id="sound" aria-label="Ambient sound" aria-pressed="false" hidden>
+      <span class="wave" aria-hidden="true">{Array.from({length:9}, () => <i/>)}</span>
+      <span id="sound-state">Sound off</span>
+    </button>
+    <button id="expand" aria-label="View landscape" title="View landscape" hidden><Icon name="expand" size={22}/></button>
+  </div>
+  <dialog aria-label="Mountain landscape">
+    <img src="/images/karakoram.webp" alt="A lone climber looks up at a snow-covered mountain glowing in the evening light. Artwork inspired by the Karakoram."/>
+    <form method="dialog"><button aria-label="Close landscape" autofocus><Icon name="close" size={24}/></button></form>
+  </dialog>
+</section>
+<script>
+  import { setupAmbientSound } from '../sound';
+  const expand = document.querySelector<HTMLButtonElement>('#expand')!;
+  const dialog = document.querySelector('dialog')!;
+  expand.hidden = false;
+  expand.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  setupAmbientSound();
+</script>
