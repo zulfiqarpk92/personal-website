@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { profile, experience, skills, projects } from '../data/profile';
+---
+<Base>
+  <Header />
+  <main id="main">
+    <Hero />
+    <div id="aboutMe"></div>
+    <section class="wrap block about" id="about" aria-labelledby="about-title">
+      <picture>
+        <source srcset={profile.photo} type="image/webp" />
+        <img src={profile.photoFallback} alt="Zulfiqar Ali in the mountains" width="800" height="800" loading="lazy" />
+      </picture>
+      <div>
+        <p class="label">About me</p>
+        <h2 id="about-title">Hi, I’m Zulfiqar<span>.</span></h2>
+        {profile.about.map(text => <p>{text}</p>)}
+      </div>
+    </section>
+    <section class="wrap block" id="work" aria-labelledby="work-title">
+      <p class="label">Selected work</p>
+      <h2 id="work-title">Projects I lead<span>.</span></h2>
+      <div class="columns">
+        {projects.map(project => (
+          <article>
+            <ProjectArt subject={project.illustration}/>
+            <div>
+              <p class="category">{project.category}</p>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="wrap block" id="experience" aria-labelledby="experience-title">
+      <p class="label">Experience</p>
+      <h2 id="experience-title">Career history<span>.</span></h2>
+      {experience.slice().reverse().map((job, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span class="period">{job.period}</span>
+            <span class="job">{job.role}<small>{job.company}</small></span>
+            <Icon name="plus" size={24}/>
+          </summary>
+          <div class="description">
+            <p>{job.summary}</p>
+            {job.url && <a href={job.url} target="_blank" rel="noopener">Visit website <Icon name="upRight" size={15}/></a>}
+          </div>
+        </details>
+      ))}
+    </section>
+    <section class="wrap block" id="skills" aria-labelledby="skills-title">
+      <p class="label">Skills</p>
+      <h2 id="skills-title">How I work<span>.</span></h2>
+      <div class="columns">
+        {skills.map(skill => (
+          <div>
+            <h3>{skill.group}</h3>
+            <ul class="tags">{[...skill.core,...skill.also].map(item => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap block">
+        <p class="label">Get in touch</p>
+        <h2 id="contact-title">Let’s talk<span>.</span></h2>
+        <p>Have a project in mind? Send me a message on LinkedIn.</p>
+        <div class="networks">
+          {profile.socials.slice().sort((a,b) => Number(b.label==='LinkedIn') - Number(a.label==='LinkedIn')).map(s => (
+            <a href={s.url} target="_blank" rel="noopener"><SocialIcon name={s.label} />{s.label}<Icon name="upRight" size={15} /></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} {profile.name}</span>
+    <a href="#home">Back to top <Icon name="up" size={16}/></a>
+  </footer>
+</Base>

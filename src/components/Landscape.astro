@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+const scenes = [
+  { file: 'islamabad', name: 'Islamabad · Sunset', description: 'A developer and a ginger cat on a rooftop at sunset over Islamabad.' },
+  { file: 'night', name: 'Islamabad · Night', description: 'The rooftop under a crescent moon with the lights of Islamabad below.' },
+  { file: 'karakoram', name: 'Karakoram', description: 'A lone climber looks up at a snow-covered mountain glowing in the evening light. Artwork inspired by the Karakoram.' },
+];
+---
+<dialog aria-label="Landscapes">
+  <figure>
+    {scenes.map(scene =>
+      <img src={'/images/'+scene.file+'.webp'} data-name={scene.name} loading="lazy" hidden alt={scene.description}/>
+    )}
+    <figcaption>
+      <button aria-label="Previous landscape"><Icon name="left"/></button>
+      <span aria-live="polite"></span>
+      <button aria-label="Next landscape"><Icon name="right"/></button>
+    </figcaption>
+  </figure>
+  <form method="dialog"><button aria-label="Close landscape" autofocus><Icon name="close"/></button></form>
+</dialog>
+<script>
+  const expand = document.querySelector<HTMLButtonElement>('#expand')!;
+  const dialog = document.querySelector('dialog')!;
+  const images = dialog.querySelectorAll('img');
+  const caption = dialog.querySelector('figcaption span')!;
+  let active = 0;
+  function display(index: number) {
+    active = (index + images.length) % images.length;
+    images.forEach((image,i) => { image.hidden = i !== active });
+    caption.textContent = images[active].dataset.name!;
+  }
+  expand.hidden = false;
+  expand.addEventListener('click', () => {
+    display(document.documentElement.classList.contains('night') ? 1 : 0);
+    dialog.showModal();
+  });
+  const [previous, next] = dialog.querySelectorAll('figcaption button');
+  previous.addEventListener('click', () => display(active - 1));
+  next.addEventListener('click', () => display(active + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') display(active + 1);
+    if (event.key === 'ArrowLeft') display(active - 1);
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

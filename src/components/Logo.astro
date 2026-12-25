@@ -1,0 +1,34 @@
+---
+/* A 20px portrait, also used for the home screen icon. */
+const palette: Record<string,string> = {
+  k: '#100b24', h: '#34213d', b: '#56324b', s: '#e78c60', f: '#ffc083',
+  w: '#fff4dc', t: '#bf594c', l: '#6267bc', d: '#342b73', g: '#ffc85c'
+};
+const rows = [
+  '       kkkkkk       ',
+  '     kkhhbbhhkk     ',
+  '   kkhbbhhhhhhhkk   ',
+  '   khhhhhhkkkkhhk   ',
+  '  kkhhhkkkffffkhkk  ',
+  '  khhkkfffffffskhk  ',
+  '  khkfffffffffskhk  ',
+  '  khkssfffffffsskk  ',
+  '  kkkkkkkffkkkkkkk  ',
+  ' kskwffskkkkwffsktsk',
+  ' kskffkskffkffksktsk',
+  ' kskffffkfskffffktsk',
+  '  kkkkkkksstkkkkkk  ',
+  '   khkfffssffskhk   ',
+  '   khhkkhhhhkkhhk   ',
+  '    khhhkwwkhhhk    ',
+  '    kkhhhhhhhhkk    ',
+  '   kdlkkhhhhkkldk   ',
+  '  kdllhdkkkkdhllkk  ',
+  '  kddddlgglldddldk  ',
+];
+---
+<svg width="48" height="48" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+  {Object.entries(palette).map(([key, color]) => (
+    <path fill={color} d={rows.flatMap((row,y) => [...row].map((c,x) => c===key ? 'M'+x+' '+y+'h1v1h-1z' : '')).join('')}/>
+  ))}
+</svg>

@@ -1,0 +1,8 @@
+---
+import type { projects } from '../data/profile';
+interface Props { subject: typeof projects[number]['illustration'] }
+const { subject } = Astro.props;
+---
+<div class:list={['project-art',subject]} aria-hidden="true">
+  <img src="/images/projects.webp" width="2172" height="724" loading="lazy" alt=""/>
+</div>

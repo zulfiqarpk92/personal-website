@@ -1,0 +1,91 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import Icon from './Icon.astro';
+import Landscape from './Landscape.astro';
+import { profile } from '../data/profile';
+
+const [management, engineering] = profile.role.split(' & ');
+---
+<section id="home" aria-labelledby="name">
+  <div class="sky" aria-hidden="true">
+    <img src="/images/islamabad.webp" width="1672" height="941" alt="" fetchpriority="high"/>
+    <img class="night-sky" src="/images/night.webp" width="1672" height="941" alt="" fetchpriority="low"/>
+    <div class="stars">{Array.from({length: 8}, () => <i/>)}</div>
+  </div>
+  <div class="wrap intro">
+    <p class="location">
+      <Icon name="pin" size={17}/>{profile.location}
+      <time id="local-time" aria-label="Islamabad local time"></time>
+    </p>
+    <h1 id="name">{profile.name}<span aria-hidden="true">_</span></h1>
+    <p class="role">{management} <span>&amp;</span> {engineering}</p>
+    <p class="summary">{profile.tagline}</p>
+    <div class="actions">
+      <a class="primary" href="#work">View my work <Icon name="down" size={16}/></a>
+      <ul class="socials">
+        {profile.socials.map(s => <li><a href={s.url} aria-label={s.label} target="_blank" rel="noopener"><SocialIcon name={s.label} /></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="hotspots">
+    <button id="lamp" aria-label="Night scene" aria-pressed="false" title="Switch to night" hidden></button>
+    <button id="cat" type="button" aria-label="Pet the cat" hidden>
+      <span class="hearts" aria-hidden="true"><Icon name="heart"/><Icon name="heart" size={14}/><Icon name="heart" size={12}/></span>
+      <span class="visually-hidden" role="status"></span>
+    </button>
+  </div>
+  <div class="wrap tools">
+    <a class="scroll" href="#about" aria-label="Scroll to explore"><Icon name="scroll" size={18}/>Scroll to explore</a>
+    <button id="sound" aria-label="Ambient sound" aria-pressed="false" hidden>
+      <span class="wave" aria-hidden="true">{Array.from({length:9}, () => <i/>)}</span>
+      <span id="sound-state">Sound off</span>
+    </button>
+    <button id="phase" aria-label="Night scene" aria-pressed="false" title="Switch to night" hidden>
+      <Icon name="moon" size={18}/><Icon name="sun" size={20}/>
+    </button>
+    <button id="expand" aria-label="View landscape" title="View landscape" hidden><Icon name="expand" size={19}/></button>
+  </div>
+  <Landscape />
+</section>
+<script>
+  import { setupAmbientSound } from '../sound';
+  setupAmbientSound();
+
+  const time = document.querySelector('time')!;
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', hour12: true,
+  });
+  function tick() {
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now);
+  }
+  tick();
+  setInterval(tick, 10000);
+
+  const switches = document.querySelectorAll<HTMLButtonElement>('#phase, #lamp');
+  switches.forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('night');
+      switches.forEach(toggle => {
+        toggle.setAttribute('aria-pressed', String(on));
+        toggle.title = on ? 'Switch to sunset' : 'Switch to night';
+      });
+    });
+  });
+
+  const cat = document.querySelector<HTMLButtonElement>('#cat')!;
+  const status = cat.querySelector('[role=status]')!;
+  let timeout: number;
+  cat.hidden = false;
+  cat.addEventListener('click', () => {
+    clearTimeout(timeout);
+    cat.classList.add('happy');
+    status.textContent = 'Purrr!';
+    timeout = window.setTimeout(() => {
+      cat.classList.remove('happy');
+      status.textContent = '';
+    }, 1500);
+  });
+</script>
